@@ -1,0 +1,4 @@
+relationship 200f33ed-75d2-5977-9c48-c8587e5d56de
+	fromColumn: UKTakeawayOrders.order_date
+	toColumn: DimDate_UK.Date
+

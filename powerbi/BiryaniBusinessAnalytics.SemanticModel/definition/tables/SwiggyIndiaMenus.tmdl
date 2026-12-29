@@ -1,0 +1,188 @@
+/// Swiggy India menu items & listed prices in Bangalore & Ahmedabad (INR). NOT sales.
+table SwiggyIndiaMenus
+	lineageTag: 40c9eb8c-7972-58c9-b21e-fae983d94c40
+
+	measure 'Total Menu Items' = COUNTROWS(SwiggyIndiaMenus)
+		formatString: #,0
+		displayFolder: Menu Pricing KPIs
+		lineageTag: b8fe8b0b-0a95-5059-9198-ed6fdea4f206
+
+	measure 'Biryani Menu Items' = CALCULATE(COUNTROWS(SwiggyIndiaMenus), SwiggyIndiaMenus[is_biryani_item] = TRUE())
+		formatString: #,0
+		displayFolder: Menu Pricing KPIs
+		lineageTag: 10bb8cce-5257-5b7f-8e8a-d00a913109b6
+
+	measure 'Avg Menu Price (INR)' = AVERAGE(SwiggyIndiaMenus[price_inr])
+		formatString: ₹#,0.00
+		displayFolder: Menu Pricing KPIs
+		lineageTag: 43ad423f-1c01-533d-aaf5-7b244ba2a367
+
+	measure 'Median Menu Price (INR)' = MEDIAN(SwiggyIndiaMenus[price_inr])
+		formatString: ₹#,0.00
+		displayFolder: Menu Pricing KPIs
+		lineageTag: 7dbb7910-6c9e-50ce-834f-9915aae341dd
+
+	measure 'Avg Biryani Price (INR)' = CALCULATE(AVERAGE(SwiggyIndiaMenus[price_inr]), SwiggyIndiaMenus[is_biryani_item] = TRUE())
+		formatString: ₹#,0.00
+		displayFolder: Menu Pricing KPIs
+		lineageTag: 57ab2a87-07fc-5466-9cfe-db427cfe0034
+
+	measure 'Median Biryani Price (INR)' = CALCULATE(MEDIAN(SwiggyIndiaMenus[price_inr]), SwiggyIndiaMenus[is_biryani_item] = TRUE())
+		formatString: ₹#,0.00
+		displayFolder: Menu Pricing KPIs
+		lineageTag: 898ca29c-9685-5f6a-9774-5160bd17846a
+
+	measure 'Veg Menu Avg Price (INR)' = CALCULATE(AVERAGE(SwiggyIndiaMenus[price_inr]), SwiggyIndiaMenus[veg_or_non_veg] = "Veg")
+		formatString: ₹#,0.00
+		displayFolder: Menu Pricing KPIs
+		lineageTag: 879352f8-ffab-5954-9abc-8a8aca8ffe10
+
+	measure 'Non-Veg Menu Avg Price (INR)' = CALCULATE(AVERAGE(SwiggyIndiaMenus[price_inr]), SwiggyIndiaMenus[veg_or_non_veg] = "Non-veg")
+		formatString: ₹#,0.00
+		displayFolder: Menu Pricing KPIs
+		lineageTag: 80c528df-c681-5d7d-badf-3ee43c3bfece
+
+	measure 'Veg Biryani Avg Price (INR)' = CALCULATE(AVERAGE(SwiggyIndiaMenus[price_inr]), SwiggyIndiaMenus[is_biryani_item] = TRUE(), SwiggyIndiaMenus[veg_or_non_veg] = "Veg")
+		formatString: ₹#,0.00
+		displayFolder: Menu Pricing KPIs
+		lineageTag: 80184e2b-cdf1-5cce-9053-f5f13124424e
+
+	measure 'Non-Veg Biryani Avg Price (INR)' = CALCULATE(AVERAGE(SwiggyIndiaMenus[price_inr]), SwiggyIndiaMenus[is_biryani_item] = TRUE(), SwiggyIndiaMenus[veg_or_non_veg] = "Non-veg")
+		formatString: ₹#,0.00
+		displayFolder: Menu Pricing KPIs
+		lineageTag: 09383342-fa99-543d-9994-3dd498607219
+
+	column menu_line_id
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 34d51886-ed7b-53f2-b5d9-56071395bbd4
+		summarizeBy: none
+		sourceColumn: menu_line_id
+
+	column restaurant_no
+		dataType: int64
+		formatString: 0
+		lineageTag: 76154688-31cb-5d9b-b7f3-975e4b43c07b
+		summarizeBy: none
+		sourceColumn: restaurant_no
+
+	column restaurant_name
+		dataType: string
+		lineageTag: 14f4dfac-41e7-5fca-8a85-a05aae30b863
+		summarizeBy: none
+		sourceColumn: restaurant_name
+
+	column city
+		dataType: string
+		lineageTag: 272e913f-9996-51b4-9321-2d669ebda369
+		summarizeBy: none
+		sourceColumn: city
+
+	column address
+		dataType: string
+		lineageTag: 1b8d244b-547a-599b-98f7-733dcf3d9953
+		summarizeBy: none
+		sourceColumn: address
+
+	column rating
+		dataType: double
+		formatString: 0.0
+		lineageTag: a52b4a19-b4aa-50f8-a545-035f98d319f6
+		summarizeBy: average
+		sourceColumn: rating
+
+	column cost_per_person_inr
+		dataType: double
+		formatString: ₹#,0.00
+		lineageTag: f96960bb-20d5-51ed-915b-2eebb1fbf3ed
+		summarizeBy: average
+		sourceColumn: cost_per_person_inr
+
+	column cuisine
+		dataType: string
+		lineageTag: 71ee0b9c-248c-5552-bc6d-224e2a168848
+		summarizeBy: none
+		sourceColumn: cuisine
+
+	column is_biryani_restaurant
+		dataType: boolean
+		lineageTag: d708405e-f839-50c8-a555-b45a60456d90
+		summarizeBy: none
+		sourceColumn: is_biryani_restaurant
+
+	column menu_category
+		dataType: string
+		lineageTag: e96e0ee9-a843-5206-974d-5106fa799bfc
+		summarizeBy: none
+		sourceColumn: menu_category
+
+	column item_name
+		dataType: string
+		lineageTag: ac66eebf-ee30-51d8-b62d-2109d4ac28c9
+		summarizeBy: none
+		sourceColumn: item_name
+
+	column is_biryani_item
+		dataType: boolean
+		lineageTag: 78e1089c-2498-5b5a-9f48-c560f0a3dada
+		summarizeBy: none
+		sourceColumn: is_biryani_item
+
+	column price_inr
+		dataType: double
+		formatString: ₹#,0.00
+		lineageTag: de369d09-5677-5db4-af3d-2a631923dfe6
+		summarizeBy: average
+		sourceColumn: price_inr
+
+	column veg_or_non_veg
+		dataType: string
+		lineageTag: 68af588c-dffc-5d2c-ad1e-d7c89a433bcd
+		summarizeBy: none
+		sourceColumn: veg_or_non_veg
+
+	column restaurant_link
+		dataType: string
+		lineageTag: 729e8018-8c01-579c-b51a-7889ba9879bc
+		summarizeBy: none
+		sourceColumn: restaurant_link
+
+	column 'Price Band' =
+			SWITCH(
+			    TRUE(),
+			    SwiggyIndiaMenus[price_inr] < 200, "Budget (< INR 200)",
+			    SwiggyIndiaMenus[price_inr] < 350, "Mid-Range (INR 200-349)",
+			    SwiggyIndiaMenus[price_inr] < 600, "Premium (INR 350-599)",
+			    "Family / Luxury (INR 600+)"
+			)
+		dataType: string
+		lineageTag: 0644cccd-a3a0-5647-8c92-38cf9aac5a90
+		summarizeBy: none
+
+	partition SwiggyIndiaMenus = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "biryani_business_analytics", [ReturnSingleDatabase=true]),
+				    RawTable = Source{[Schema="biryani_business_analytics", Item="swiggy_india_menus"]}[Data],
+				    Typed = Table.TransformColumnTypes(RawTable, {
+				        {"menu_line_id", Int64.Type},
+				        {"restaurant_no", Int64.Type},
+				        {"restaurant_name", type text},
+				        {"city", type text},
+				        {"address", type text},
+				        {"rating", type number},
+				        {"cost_per_person_inr", type number},
+				        {"cuisine", type text},
+				        {"is_biryani_restaurant", type logical},
+				        {"menu_category", type text},
+				        {"item_name", type text},
+				        {"is_biryani_item", type logical},
+				        {"price_inr", type number},
+				        {"veg_or_non_veg", type text},
+				        {"restaurant_link", type text}
+				    })
+				in
+				    Typed
+

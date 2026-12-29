@@ -1,0 +1,100 @@
+/// Dedicated Date dimension strictly for UKTakeawayOrders (2015-09-01 to 2019-08-03).
+table DimDate_UK
+	lineageTag: e9b4a3b9-f77f-5b0b-a1b7-d219d971ca67
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 3ae40d9b-49bc-5e6f-b67f-ae2bef938f9f
+		summarizeBy: none
+		sourceColumn: [Date]
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 996b050e-5e05-53f9-b3bb-f02b52f7d53e
+		summarizeBy: none
+		sourceColumn: [Year]
+
+	column Quarter
+		dataType: string
+		lineageTag: f29c33de-10bf-57d6-8621-07e584bc153d
+		summarizeBy: none
+		sourceColumn: [Quarter]
+
+	column MonthNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 5aec76ec-a82c-5d3a-aac4-640b59a7a6be
+		summarizeBy: none
+		sourceColumn: [MonthNumber]
+
+	column MonthName
+		dataType: string
+		lineageTag: 924949df-bc41-5004-a6f8-9d603ed93552
+		summarizeBy: none
+		sourceColumn: [MonthName]
+		sortByColumn: MonthNumber
+
+	column YearMonth
+		dataType: string
+		lineageTag: 3c5ade35-be46-51f6-a339-982f206aad16
+		summarizeBy: none
+		sourceColumn: [YearMonth]
+
+	column DayOfWeek
+		dataType: string
+		lineageTag: 8a322e1e-fd39-5d21-bed5-d4873458cbdf
+		summarizeBy: none
+		sourceColumn: [DayOfWeek]
+		sortByColumn: DayOfWeekNumber
+
+	column DayOfWeekNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 47326d5d-47a1-50ee-a841-12d5c48be58b
+		summarizeBy: none
+		sourceColumn: [DayOfWeekNumber]
+
+	column DayType
+		dataType: string
+		lineageTag: 4affa681-cf76-5343-987d-0d1db85af7fd
+		summarizeBy: none
+		sourceColumn: [DayType]
+
+	hierarchy 'UK Date Hierarchy'
+		lineageTag: f3d0e3bb-eb05-538b-b653-f4463509fc82
+
+		level Year
+			lineageTag: 5448e924-ea05-5d98-b674-5d56235eba77
+			column: Year
+
+		level Quarter
+			lineageTag: 8e7f88f3-e52f-5d2f-bd43-cc1a0060adab
+			column: Quarter
+
+		level Month
+			lineageTag: 8d6961b4-107d-5949-80d2-ba9a5775628b
+			column: MonthName
+
+		level Date
+			lineageTag: c3494544-61b1-5fd7-bb6e-df0992aad887
+			column: Date
+
+	partition DimDate_UK = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+				    CALENDAR(DATE(2015, 9, 1), DATE(2019, 8, 3)),
+				    "Year", YEAR([Date]),
+				    "Quarter", "Q" & QUARTER([Date]),
+				    "MonthNumber", MONTH([Date]),
+				    "MonthName", FORMAT([Date], "MMM"),
+				    "YearMonth", FORMAT([Date], "yyyy-mm"),
+				    "DayOfWeek", FORMAT([Date], "dddd"),
+				    "DayOfWeekNumber", WEEKDAY([Date], 2),
+				    "DayType", IF(WEEKDAY([Date], 2) >= 6, "Weekend", "Weekday")
+				)
+

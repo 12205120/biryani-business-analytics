@@ -1,0 +1,239 @@
+/// Independent London, UK Indian takeaway POS orders (GBP). Do NOT mix with India/INR datasets.
+table UKTakeawayOrders
+	lineageTag: 9ef2c925-47af-5c31-b385-3c0c78a6c2a9
+
+	measure 'UK Total Revenue (GBP)' = SUM(UKTakeawayOrders[line_revenue_gbp])
+		formatString: £#,0.00
+		displayFolder: UK POS KPIs
+		lineageTag: 2f10a6dc-f063-5571-be04-d711ea23f012
+
+	measure 'UK Total Orders' = DISTINCTCOUNT(UKTakeawayOrders[order_number])
+		formatString: #,0
+		displayFolder: UK POS KPIs
+		lineageTag: be96a43b-6857-5c73-b25c-1abefc6f0f72
+
+	measure 'UK Total Line Items' = COUNTROWS(UKTakeawayOrders)
+		formatString: #,0
+		displayFolder: UK POS KPIs
+		lineageTag: 40123c30-ea1e-574a-bda6-fbda63a8c472
+
+	measure 'UK Units Sold' = SUM(UKTakeawayOrders[quantity])
+		formatString: #,0
+		displayFolder: UK POS KPIs
+		lineageTag: a00b18d0-33e6-5164-9e26-28f9e0f57907
+
+	measure 'UK Average Order Value (GBP)' = DIVIDE([UK Total Revenue (GBP)], [UK Total Orders], 0)
+		formatString: £#,0.00
+		displayFolder: UK POS KPIs
+		lineageTag: fe5415a8-8487-5aa4-b2d6-93d2e0bfde1e
+
+	measure 'UK Biryani Revenue (GBP)' = CALCULATE([UK Total Revenue (GBP)], UKTakeawayOrders[is_biryani_item] = TRUE())
+		formatString: £#,0.00
+		displayFolder: UK Biryani KPIs
+		lineageTag: 394c61fe-da18-5551-8374-0f7e1b33e180
+
+	measure 'UK Biryani Revenue Share %' = DIVIDE([UK Biryani Revenue (GBP)], [UK Total Revenue (GBP)], 0)
+		formatString: 0.00%
+		displayFolder: UK Biryani KPIs
+		lineageTag: 1a438b99-0c58-5af8-881b-10be21767103
+
+	measure 'UK Biryani Orders' = CALCULATE(DISTINCTCOUNT(UKTakeawayOrders[order_number]), UKTakeawayOrders[is_biryani_item] = TRUE())
+		formatString: #,0
+		displayFolder: UK Biryani KPIs
+		lineageTag: a38e5a8b-5370-5618-9299-06336e98c436
+
+	measure 'UK Biryani Units Sold' = CALCULATE([UK Units Sold], UKTakeawayOrders[is_biryani_item] = TRUE())
+		formatString: #,0
+		displayFolder: UK Biryani KPIs
+		lineageTag: a29bff31-0abf-54d8-8abf-e8bf4fa52104
+
+	measure 'UK Biryani Avg Unit Price (GBP)' = CALCULATE(AVERAGE(UKTakeawayOrders[unit_price_gbp]), UKTakeawayOrders[is_biryani_item] = TRUE())
+		formatString: £#,0.00
+		displayFolder: UK Biryani KPIs
+		lineageTag: e62deef2-e442-56a5-9953-613cadd0cef1
+
+	measure 'UK Active Days' = DISTINCTCOUNT(UKTakeawayOrders[order_date])
+		formatString: #,0
+		displayFolder: UK POS KPIs
+		lineageTag: c3665d55-cd89-5274-81a3-13415f8fca44
+
+	measure 'UK Daily Revenue (GBP)' = DIVIDE([UK Total Revenue (GBP)], [UK Active Days], 0)
+		formatString: £#,0.00
+		displayFolder: UK POS KPIs
+		lineageTag: 21aa552d-5d6d-5467-9e21-b1ff31275955
+
+	measure 'UK Weekend Revenue (GBP)' = CALCULATE([UK Total Revenue (GBP)], UKTakeawayOrders[is_weekend] = TRUE())
+		formatString: £#,0.00
+		displayFolder: UK Time KPIs
+		lineageTag: f0b88f74-404b-59cc-93b0-3b060b9d6dc7
+
+	measure 'UK Weekday Revenue (GBP)' = CALCULATE([UK Total Revenue (GBP)], UKTakeawayOrders[is_weekend] = FALSE())
+		formatString: £#,0.00
+		displayFolder: UK Time KPIs
+		lineageTag: 757d1716-2dd9-59fa-8d4c-f56a8916667f
+
+	measure 'UK Weekend Avg Daily Revenue (GBP)' = CALCULATE([UK Daily Revenue (GBP)], UKTakeawayOrders[is_weekend] = TRUE())
+		formatString: £#,0.00
+		displayFolder: UK Time KPIs
+		lineageTag: 6ed28075-f5a4-56d4-ac81-811d34497351
+
+	measure 'UK Weekday Avg Daily Revenue (GBP)' = CALCULATE([UK Daily Revenue (GBP)], UKTakeawayOrders[is_weekend] = FALSE())
+		formatString: £#,0.00
+		displayFolder: UK Time KPIs
+		lineageTag: adf6c5c5-c58f-5e7a-a4aa-492acbb2a2ec
+
+	measure 'UK Weekend Lift %' = DIVIDE([UK Weekend Avg Daily Revenue (GBP)] - [UK Weekday Avg Daily Revenue (GBP)], [UK Weekday Avg Daily Revenue (GBP)], 0)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: UK Time KPIs
+		lineageTag: 8e6fb00e-a66a-5d3b-b038-b0bba6df6fce
+
+	measure 'UK Peak Ordering Hour' =
+			VAR HourTbl = SUMMARIZE(UKTakeawayOrders, UKTakeawayOrders[order_hour], "@Orders", [UK Total Orders])
+			VAR TopHour = TOPN(1, HourTbl, [@Orders], DESC)
+			RETURN MAXX(TopHour, UKTakeawayOrders[order_hour])
+		formatString: 00\:00
+		displayFolder: UK Time KPIs
+		lineageTag: 93a51c9f-3409-57ac-9ff5-3576990fa1c0
+
+	measure 'UK Revenue MoM Growth %' =
+			VAR PrevRev = CALCULATE([UK Total Revenue (GBP)], DATEADD(DimDate_UK[Date], -1, MONTH))
+			RETURN DIVIDE([UK Total Revenue (GBP)] - PrevRev, PrevRev, BLANK())
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: UK Time KPIs
+		lineageTag: f9976f44-0ff4-5b97-9607-688ecc2690fc
+
+	column order_line_id
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 673e53cb-879e-5b33-b219-b13b0ae9d724
+		summarizeBy: none
+		sourceColumn: order_line_id
+
+	column order_number
+		dataType: int64
+		formatString: 0
+		lineageTag: cb5de875-c2a2-5dca-8791-954d3ed93251
+		summarizeBy: none
+		sourceColumn: order_number
+
+	column order_datetime
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:mm
+		lineageTag: 9a32a094-96e2-55c1-b85a-7e3a2f7140ed
+		summarizeBy: none
+		sourceColumn: order_datetime
+
+	column order_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: ee26aa8c-6d48-5cb5-952c-bf1246c27a0b
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column order_year_month
+		dataType: string
+		lineageTag: 2b2d3b28-58d4-599b-a342-191665e9185f
+		summarizeBy: none
+		sourceColumn: order_year_month
+
+	column day_of_week
+		dataType: string
+		lineageTag: 1d0ade70-bc7d-5bad-b145-02116d5004c8
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	column is_weekend
+		dataType: boolean
+		lineageTag: 39fa9497-7133-5843-b28a-278355fe257b
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	column order_hour
+		dataType: int64
+		formatString: 0
+		lineageTag: b2a36f1b-171c-5711-9880-3dd55764a777
+		summarizeBy: none
+		sourceColumn: order_hour
+
+	column item_name
+		dataType: string
+		lineageTag: ab44356d-31b0-5862-8a67-acfbf7710bd3
+		summarizeBy: none
+		sourceColumn: item_name
+
+	column is_biryani_item
+		dataType: boolean
+		lineageTag: bead694f-e33b-5d22-812d-ab6dd64f1d3f
+		summarizeBy: none
+		sourceColumn: is_biryani_item
+
+	column 'Biryani Protein' =
+			SWITCH(
+			    TRUE(),
+			    NOT(UKTakeawayOrders[is_biryani_item]), "Non-Biryani Dish",
+			    CONTAINSSTRING(UKTakeawayOrders[item_name], "Chicken"), "Chicken",
+			    CONTAINSSTRING(UKTakeawayOrders[item_name], "Lamb"), "Lamb",
+			    CONTAINSSTRING(UKTakeawayOrders[item_name], "Prawn") || CONTAINSSTRING(UKTakeawayOrders[item_name], "Fish"), "Seafood",
+			    CONTAINSSTRING(UKTakeawayOrders[item_name], "Vegetable"), "Vegetable",
+			    "Other Biryani"
+			)
+		dataType: string
+		lineageTag: de479a8a-8c63-5d39-b4d7-79cdf5b0b032
+		summarizeBy: none
+
+	column quantity
+		dataType: int64
+		formatString: #,0
+		lineageTag: edebe5af-cb2f-531b-945d-d60abad7c954
+		summarizeBy: sum
+		sourceColumn: quantity
+
+	column unit_price_gbp
+		dataType: double
+		formatString: £#,0.00
+		lineageTag: dc011726-692d-51e5-b689-aa9b030d3913
+		summarizeBy: average
+		sourceColumn: unit_price_gbp
+
+	column line_revenue_gbp
+		dataType: double
+		formatString: £#,0.00
+		lineageTag: 7e581371-d738-5463-872a-7791d28f3a97
+		summarizeBy: sum
+		sourceColumn: line_revenue_gbp
+
+	column reported_order_line_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 62ecb1a7-1410-5994-afd4-84460302e741
+		summarizeBy: none
+		sourceColumn: reported_order_line_count
+
+	partition UKTakeawayOrders = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "biryani_business_analytics", [ReturnSingleDatabase=true]),
+				    RawTable = Source{[Schema="biryani_business_analytics", Item="uk_indian_takeaway_orders"]}[Data],
+				    Typed = Table.TransformColumnTypes(RawTable, {
+				        {"order_line_id", Int64.Type},
+				        {"order_number", Int64.Type},
+				        {"order_datetime", type datetime},
+				        {"order_date", type date},
+				        {"order_year_month", type text},
+				        {"day_of_week", type text},
+				        {"is_weekend", type logical},
+				        {"order_hour", Int64.Type},
+				        {"item_name", type text},
+				        {"is_biryani_item", type logical},
+				        {"quantity", Int64.Type},
+				        {"unit_price_gbp", type number},
+				        {"line_revenue_gbp", type number},
+				        {"reported_order_line_count", Int64.Type}
+				    })
+				in
+				    Typed
+

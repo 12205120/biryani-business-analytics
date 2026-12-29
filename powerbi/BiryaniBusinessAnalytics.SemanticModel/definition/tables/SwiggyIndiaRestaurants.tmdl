@@ -1,0 +1,155 @@
+/// Swiggy India nationwide restaurant listings (INR). Snapshot, NOT sales transactions.
+table SwiggyIndiaRestaurants
+	lineageTag: 7690efdd-c9db-5925-84a0-f6d445944508
+
+	measure 'Total Restaurant Listings' = COUNTROWS(SwiggyIndiaRestaurants)
+		formatString: #,0
+		displayFolder: Swiggy Market KPIs
+		lineageTag: 1d6f6b81-1067-52dc-baf2-b259194359ce
+
+	measure 'Biryani Restaurant Listings' = CALCULATE(COUNTROWS(SwiggyIndiaRestaurants), SwiggyIndiaRestaurants[is_biryani_tagged] = TRUE())
+		formatString: #,0
+		displayFolder: Swiggy Market KPIs
+		lineageTag: c1123dfb-4987-5d58-80a4-7b447d4e47d5
+
+	measure 'Biryani Listing %' = DIVIDE([Biryani Restaurant Listings], [Total Restaurant Listings], 0)
+		formatString: 0.0%
+		displayFolder: Swiggy Market KPIs
+		lineageTag: 0cffefe1-452b-5972-bb37-151a02281493
+
+	measure 'Avg Rating' = AVERAGE(SwiggyIndiaRestaurants[rating])
+		formatString: 0.00
+		displayFolder: Swiggy Market KPIs
+		lineageTag: c1c1524c-6489-506b-8325-93a690f86a9d
+
+	measure 'Median Rating' = MEDIAN(SwiggyIndiaRestaurants[rating])
+		formatString: 0.0
+		displayFolder: Swiggy Market KPIs
+		lineageTag: c603377e-2687-54db-aebd-044ed4e86681
+
+	measure 'Biryani Avg Rating' = CALCULATE([Avg Rating], SwiggyIndiaRestaurants[is_biryani_tagged] = TRUE())
+		formatString: 0.00
+		displayFolder: Swiggy Market KPIs
+		lineageTag: ca9f7e43-dd58-59f6-8144-11ab36c15069
+
+	measure 'Non-Biryani Avg Rating' = CALCULATE([Avg Rating], SwiggyIndiaRestaurants[is_biryani_tagged] = FALSE())
+		formatString: 0.00
+		displayFolder: Swiggy Market KPIs
+		lineageTag: b8562a55-574e-5d40-80ff-edc43153ef7e
+
+	measure 'Avg Cost for Two (INR)' = AVERAGE(SwiggyIndiaRestaurants[cost_for_two_inr])
+		formatString: ₹#,0
+		displayFolder: Swiggy Market KPIs
+		lineageTag: 47b0ab9a-cd26-5f60-b0ff-bab255931402
+
+	measure 'Median Cost for Two (INR)' = MEDIAN(SwiggyIndiaRestaurants[cost_for_two_inr])
+		formatString: ₹#,0
+		displayFolder: Swiggy Market KPIs
+		lineageTag: ce1c8893-b037-5d85-bebf-bd74dc64a561
+
+	measure 'Rated Listings Count' = COUNT(SwiggyIndiaRestaurants[rating])
+		formatString: #,0
+		displayFolder: Swiggy Market KPIs
+		lineageTag: 872cfadd-4a4f-519e-ae75-c10f92f4827e
+
+	measure 'Total Cities Covered' = DISTINCTCOUNT(SwiggyIndiaRestaurants[city])
+		formatString: #,0
+		displayFolder: Swiggy Market KPIs
+		lineageTag: c1b0cfbe-dcc4-58bf-be80-3133cdd21542
+
+	column swiggy_restaurant_id
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 281907f1-c99a-5ab5-96ee-b56c6c9a2b0a
+		summarizeBy: none
+		sourceColumn: swiggy_restaurant_id
+
+	column restaurant_name
+		dataType: string
+		lineageTag: d8237b00-ad4a-58c7-9f3b-9a5c7c56aa24
+		summarizeBy: none
+		sourceColumn: restaurant_name
+
+	column city
+		dataType: string
+		lineageTag: be84e79d-3951-5686-9190-35273f9b3194
+		summarizeBy: none
+		sourceColumn: city
+
+	column sub_area
+		dataType: string
+		lineageTag: 41145c77-7025-5188-8146-7feb1eb0da9a
+		summarizeBy: none
+		sourceColumn: sub_area
+
+	column cuisines
+		dataType: string
+		lineageTag: 1a9f8e59-19ff-55a1-985f-77c358452268
+		summarizeBy: none
+		sourceColumn: cuisines
+
+	column is_biryani_tagged
+		dataType: boolean
+		lineageTag: c77203af-34a8-5ff0-a977-2ffef2aa49a1
+		summarizeBy: none
+		sourceColumn: is_biryani_tagged
+
+	column rating
+		dataType: double
+		formatString: 0.0
+		lineageTag: 4a4a8db6-5c94-55e8-aaab-0661d8ec768a
+		summarizeBy: average
+		sourceColumn: rating
+
+	column cost_for_two_inr
+		dataType: double
+		formatString: ₹#,0.00
+		lineageTag: 0b487e17-557b-56ba-9bd6-17ea862ef040
+		summarizeBy: average
+		sourceColumn: cost_for_two_inr
+
+	column swiggy_slug
+		dataType: string
+		lineageTag: b8cbb7e8-9e95-5b6b-89f0-4ba2d61f0751
+		summarizeBy: none
+		sourceColumn: swiggy_slug
+
+	column 'Biryani Segment' = IF(SwiggyIndiaRestaurants[is_biryani_tagged], "Biryani-Tagged", "Other Restaurants")
+		dataType: string
+		lineageTag: 224c7bbb-e3bc-5a82-8e36-b40b1e24c463
+		summarizeBy: none
+
+	column 'Rating Band' =
+			SWITCH(
+			    TRUE(),
+			    ISBLANK(SwiggyIndiaRestaurants[rating]), "Unrated",
+			    SwiggyIndiaRestaurants[rating] >= 4.5, "4.5 - 5.0 (Top)",
+			    SwiggyIndiaRestaurants[rating] >= 4.0, "4.0 - 4.4 (Strong)",
+			    SwiggyIndiaRestaurants[rating] >= 3.5, "3.5 - 3.9 (Average)",
+			    "Below 3.5"
+			)
+		dataType: string
+		lineageTag: c022c21b-b18d-5e46-b29c-ddcb5458dcba
+		summarizeBy: none
+
+	partition SwiggyIndiaRestaurants = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "biryani_business_analytics", [ReturnSingleDatabase=true]),
+				    RawTable = Source{[Schema="biryani_business_analytics", Item="swiggy_india_restaurants"]}[Data],
+				    Typed = Table.TransformColumnTypes(RawTable, {
+				        {"swiggy_restaurant_id", Int64.Type},
+				        {"restaurant_name", type text},
+				        {"city", type text},
+				        {"sub_area", type text},
+				        {"cuisines", type text},
+				        {"is_biryani_tagged", type logical},
+				        {"rating", type number},
+				        {"cost_for_two_inr", type number},
+				        {"swiggy_slug", type text}
+				    })
+				in
+				    Typed
+

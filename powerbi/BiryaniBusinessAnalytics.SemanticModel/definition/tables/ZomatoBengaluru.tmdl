@@ -1,0 +1,144 @@
+/// Zomato Bengaluru restaurant listings (INR). Snapshot, NOT sales transactions.
+table ZomatoBengaluru
+	lineageTag: 410b687d-bb48-5a96-a837-7f2b1f9bbb0e
+
+	measure 'Zomato Restaurant Listings' = COUNTROWS(ZomatoBengaluru)
+		formatString: #,0
+		displayFolder: Zomato BLR KPIs
+		lineageTag: 9a7ceca9-bfe4-50a4-a783-af37182370b7
+
+	measure 'Zomato Biryani Listings' = CALCULATE(COUNTROWS(ZomatoBengaluru), ZomatoBengaluru[is_biryani_tagged] = TRUE())
+		formatString: #,0
+		displayFolder: Zomato BLR KPIs
+		lineageTag: d7671883-e6c4-511b-8e35-79141bdd76b4
+
+	measure 'Zomato Biryani %' = DIVIDE([Zomato Biryani Listings], [Zomato Restaurant Listings], 0)
+		formatString: 0.0%
+		displayFolder: Zomato BLR KPIs
+		lineageTag: 632c4cb5-a1e5-5d99-bd11-2ad655d5599e
+
+	measure 'Zomato Avg Rating' = AVERAGE(ZomatoBengaluru[rating])
+		formatString: 0.00
+		displayFolder: Zomato BLR KPIs
+		lineageTag: af3429dc-238c-5352-99d7-a3942b12d15f
+
+	measure 'Zomato Avg Cost for Two (INR)' = AVERAGE(ZomatoBengaluru[avg_cost_for_two_inr])
+		formatString: ₹#,0
+		displayFolder: Zomato BLR KPIs
+		lineageTag: 29a15f20-e976-5485-bfc0-e4bfe401df08
+
+	measure 'Online Ordering Availability %' = DIVIDE(CALCULATE(COUNTROWS(ZomatoBengaluru), ZomatoBengaluru[online_order] = "Yes"), [Zomato Restaurant Listings], 0)
+		formatString: 0.0%
+		displayFolder: Zomato BLR KPIs
+		lineageTag: b0eb7e44-957b-534f-a7b1-b92d60cd484e
+
+	measure 'Table Booking Availability %' = DIVIDE(CALCULATE(COUNTROWS(ZomatoBengaluru), ZomatoBengaluru[table_booking] = "Yes"), [Zomato Restaurant Listings], 0)
+		formatString: 0.0%
+		displayFolder: Zomato BLR KPIs
+		lineageTag: 635b9e24-5c76-5837-a3d1-fd6ffb22f968
+
+	column zomato_id
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: ac3c87ec-77c0-5a2e-8d6f-b78a04e9db23
+		summarizeBy: none
+		sourceColumn: zomato_id
+
+	column restaurant_name
+		dataType: string
+		lineageTag: 663aee4c-6973-539a-8e98-7666409f96b2
+		summarizeBy: none
+		sourceColumn: restaurant_name
+
+	column restaurant_type
+		dataType: string
+		lineageTag: c98c74e4-29dd-5839-8dfa-b15afaa2df31
+		summarizeBy: none
+		sourceColumn: restaurant_type
+
+	column rating
+		dataType: double
+		formatString: 0.0
+		lineageTag: 00d4253c-3667-5d32-948d-50bec823221e
+		summarizeBy: average
+		sourceColumn: rating
+
+	column num_ratings
+		dataType: int64
+		formatString: #,0
+		lineageTag: 41fb0d08-6d08-5d62-b49b-9a7d8781a438
+		summarizeBy: sum
+		sourceColumn: num_ratings
+
+	column avg_cost_for_two_inr
+		dataType: double
+		formatString: ₹#,0.00
+		lineageTag: 06e8cb91-b5bd-5b76-9fec-1650478d29a4
+		summarizeBy: average
+		sourceColumn: avg_cost_for_two_inr
+
+	column online_order
+		dataType: string
+		lineageTag: 8a9c5f22-ed03-54fc-ae99-9f2d72924405
+		summarizeBy: none
+		sourceColumn: online_order
+
+	column table_booking
+		dataType: string
+		lineageTag: 6a5a445f-e66a-5e27-b0e7-27fb4af7ab6d
+		summarizeBy: none
+		sourceColumn: table_booking
+
+	column cuisines
+		dataType: string
+		lineageTag: 55387e92-a73c-5982-8eb8-2df2c99ac7cb
+		summarizeBy: none
+		sourceColumn: cuisines
+
+	column area
+		dataType: string
+		lineageTag: 7e4cfddd-5bfd-59e5-9135-b030e9556afc
+		summarizeBy: none
+		sourceColumn: area
+
+	column local_address
+		dataType: string
+		lineageTag: 3d3152fc-f101-5987-bb88-4276be81e97c
+		summarizeBy: none
+		sourceColumn: local_address
+
+	column is_biryani_tagged
+		dataType: boolean
+		lineageTag: 60a9d513-6c36-5ff7-a56e-f17a76cf84c5
+		summarizeBy: none
+		sourceColumn: is_biryani_tagged
+
+	column 'Service Model' = "Online: " & ZomatoBengaluru[online_order] & " | Booking: " & ZomatoBengaluru[table_booking]
+		dataType: string
+		lineageTag: 4ca85893-ba16-5785-9f59-29ba1d3a4b07
+		summarizeBy: none
+
+	partition ZomatoBengaluru = m
+		mode: import
+		source =
+				let
+				    Source = MySQL.Database("localhost:3306", "biryani_business_analytics", [ReturnSingleDatabase=true]),
+				    RawTable = Source{[Schema="biryani_business_analytics", Item="zomato_bengaluru"]}[Data],
+				    Typed = Table.TransformColumnTypes(RawTable, {
+				        {"zomato_id", Int64.Type},
+				        {"restaurant_name", type text},
+				        {"restaurant_type", type text},
+				        {"rating", type number},
+				        {"num_ratings", Int64.Type},
+				        {"avg_cost_for_two_inr", type number},
+				        {"online_order", type text},
+				        {"table_booking", type text},
+				        {"cuisines", type text},
+				        {"area", type text},
+				        {"local_address", type text},
+				        {"is_biryani_tagged", type logical}
+				    })
+				in
+				    Typed
+

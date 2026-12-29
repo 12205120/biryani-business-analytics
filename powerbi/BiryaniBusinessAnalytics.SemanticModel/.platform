@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "BiryaniBusinessAnalytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2dcfcff7-c2d3-44f6-a940-2e29f0eb9938"
+  }
+}

@@ -1,0 +1,121 @@
+==============================================================================
+BIRYANI BUSINESS ANALYTICS PLATFORM — VERIFIED SQL ANALYSIS RESULTS
+==============================================================================
+Database: biryani_real_analytics.db (SQLite)
+All outputs below were computed directly by SQL from real public datasets.
+
+ROW COUNTS LOADED:
+  - swiggy_india_restaurants    : 160,621 rows
+  - swiggy_india_menus          :  48,948 rows
+  - zomato_bengaluru            :   7,105 rows
+  - uk_indian_takeaway_orders   :  74,818 rows
+
+------------------------------------------------------------------------------
+Q1: Top 12 Indian cities by Swiggy restaurant count & Biryani market share (India, INR)
+------------------------------------------------------------------------------
+      city  total_restaurants  biryani_restaurants  biryani_share_pct  avg_rating_rated_only  avg_cost_for_two_inr
+ Bangalore              15358                 3371               21.9                   4.01                 303.0
+     Delhi              14150                 1498               10.6                   3.95                 317.0
+      Pune              12475                 2008               16.1                   3.98                 301.0
+ Hyderabad              11912                 2659               22.3                   3.82                 297.0
+   Chennai              10089                 2030               20.1                   4.03                 292.0
+   Kolkata               8419                 1356               16.1                   4.07                 311.0
+    Mumbai               6762                  870               12.9                   4.07                 370.0
+    Jaipur               5567                  401                7.2                   3.86                 270.0
+ Ahmedabad               3809                  261                6.9                   3.99                 293.0
+   Gurgaon               3629                  401               11.0                   3.89                 298.0
+Chandigarh               3348                  402               12.0                   3.82                 267.0
+   Lucknow               2906                  398               13.7                   3.82                 252.0
+
+------------------------------------------------------------------------------
+Q2: Swiggy India — Biryani-tagged vs Non-Biryani restaurants benchmark (India, INR)
+------------------------------------------------------------------------------
+          segment  restaurants  rated_count  avg_rating  avg_cost_for_two_inr
+Other Restaurants       135791        52967        3.93                 281.0
+   Biryani-Tagged        24830        11917        3.77                 309.0
+
+------------------------------------------------------------------------------
+Q3: Swiggy India Menus — Biryani dish pricing & Veg/Non-Veg split by city (Bangalore vs Ahmedabad, INR)
+------------------------------------------------------------------------------
+     city veg_or_non_veg  biryani_menu_items  min_price_inr  avg_price_inr  max_price_inr
+Ahmedabad        Non-veg                 211           24.0         573.39         1999.0
+Ahmedabad            Veg                 157           21.0         375.64         1829.0
+Bangalore        Non-veg                1021           21.0         504.94         4049.0
+Bangalore            Veg                 358           21.0         382.42         1899.0
+
+------------------------------------------------------------------------------
+Q4: Zomato Bengaluru — Biryani restaurants: Online Ordering vs Ratings & Cost (India, INR)
+------------------------------------------------------------------------------
+online_order table_booking  biryani_restaurants  avg_rating  avg_num_ratings  avg_cost_for_two_inr
+         Yes            No                  550        3.40            127.0                 464.0
+          No            No                  343        3.29             65.0                 396.0
+         Yes           Yes                   51        3.91            545.0                 828.0
+          No           Yes                   10        3.72            203.0                 850.0
+
+------------------------------------------------------------------------------
+Q5: UK Indian Takeaway POS — Top 10 Biryani Dishes by Real Revenue (London, UK — GBP £)
+------------------------------------------------------------------------------
+              item_name  orders_with_dish  total_units_sold  avg_unit_price_gbp  total_revenue_gbp
+        Chicken Biryani               651               771                9.95            7671.45
+           Lamb Biryani               515               602                9.95            5989.90
+  Chicken Tikka Biryani               464               500               10.95            5475.00
+      Vegetable Biryani               320               365                9.95            3631.75
+     Lamb Tikka Biryani               147               161               10.95            1762.95
+Persian Chicken Biryani                93                98               10.95            1073.10
+          Prawn Biryani                74                83               10.95             908.85
+     King Prawn Biryani                64                65               12.95             841.75
+    Bengal Fish Biryani                38                45               12.95             582.75
+   Persian Lamb Biryani                45                48               10.95             525.60
+
+------------------------------------------------------------------------------
+Q6: UK Indian Takeaway POS — Top 10 Overall Dishes by Real Revenue (London, UK — GBP £)
+------------------------------------------------------------------------------
+           item_name  total_units_sold  total_revenue_gbp
+Chicken Tikka Masala              2473           22133.35
+          Pilau Rice              6367           18782.65
+          Plain Naan              4983           12955.80
+               Korma              1370           12367.50
+         Bombay Aloo              1831           10894.45
+        Onion Bhajee              2749           10858.55
+      Butter Chicken              1068           10626.60
+         Garlic Naan              3318            9788.10
+     Korma - Chicken              1091            9764.45
+          Plain Rice              2964            8743.80
+
+------------------------------------------------------------------------------
+Q7: UK Indian Takeaway POS — Weekend vs Weekday Average Daily Revenue (GBP £)
+------------------------------------------------------------------------------
+         day_type  active_days  avg_orders_per_day  avg_revenue_per_day_gbp
+Weekday (Mon-Fri)          862                 9.4                   309.38
+Weekend (Sat-Sun)          345                15.4                   521.25
+
+------------------------------------------------------------------------------
+Q8: UK Indian Takeaway POS — Monthly Revenue & MoM Growth % using LAG() (Last 13 complete months: Jul 2018 – Jul 2019, GBP £)
+------------------------------------------------------------------------------
+order_year_month  orders  units_sold  revenue_gbp  mom_growth_pct
+         2018-07     390        2521     12002.60             NaN
+         2018-08     410        2688     12582.15             4.8
+         2018-09     444        3073     14428.35            14.7
+         2018-10     405        2762     13405.10            -7.1
+         2018-11     451        3171     15029.60            12.1
+         2018-12     487        3538     16631.25            10.7
+         2019-01     406        2664     12876.90           -22.6
+         2019-02     423        2851     13578.75             5.5
+         2019-03     514        3535     16480.70            21.4
+         2019-04     449        2958     14133.45           -14.2
+         2019-05     534        3535     17099.65            21.0
+         2019-06     437        2968     14259.65           -16.6
+         2019-07     460        3244     15473.30             8.5
+
+------------------------------------------------------------------------------
+Q9: UK Indian Takeaway POS — Peak Ordering Hours (Top 8 hours by order count)
+------------------------------------------------------------------------------
+ order_hour  total_orders  total_revenue_gbp
+         18          3800          132945.50
+         19          3299          109414.05
+         17          2099           72357.20
+         20          1635           50382.25
+         21           759           21531.30
+         16           433           15676.75
+         22           385           11019.50
+         13           283            8304.65

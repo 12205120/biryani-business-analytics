@@ -1,0 +1,65 @@
+============================================================================
+BIRYANI BUSINESS ANALYTICS PLATFORM — REAL DATA QUALITY & CLEANING AUDIT
+============================================================================
+ZERO synthetic rows, ZERO Faker, ZERO fabricated joins or metrics.
+Original source files remain preserved unchanged in data/raw_sources/.
+
+EXCLUDED DOWNLOADED SOURCE:
+  - swiggy_bangalore.csv (pranavmunusamy repo): 650 rows, 596 exact duplicates,
+    only 31 unique restaurants. Excluded from cleaned tables for poor coverage.
+  - indian_food.csv (lovnishverma repo, BSD-2-Clause): Reference catalog only
+    (255 Indian dishes, 1 biryani row). Preserved in raw_sources/ as reference.
+
+============================================================================
+1. SWIGGY INDIA NATIONWIDE RESTAURANTS (rest.json.zip | CC0-1.0)
+============================================================================
+  Raw extracted listing rows: 181,404 | Metadata keys skipped: 0
+  Missing/unrated -> name: 0, rating ('--'/blank): 105,663 (58.2%), cost_for_two: 0
+  Extreme/invalid cost_for_two (<=0 or >20,000 INR): 50 (set to NaN)
+  Duplicate swiggy_restaurant_id rows removed (multi-zone listings): 20,783
+  Cleaned rows saved: 160,621 unique restaurants across 554 cities
+  Biryani-tagged restaurants: 24,830 (15.5%)
+  Saved to: swiggy_india_restaurants_clean.csv
+
+============================================================================
+2. SWIGGY INDIA MENUS — BANGALORE & AHMEDABAD (Swiggy.csv)
+============================================================================
+  Raw rows loaded: 50,046 x 12 cols
+  Exact duplicate rows: 0
+  Malformed summary rows (missing item / 'FOR TWO' in item price): 16 (excluded & logged)
+  Rows with null or <=0 item price_inr: 0
+  Duplicate menu lines removed (same restaurant, category, item, price): 1,082
+  Remaining nulls: None
+  Cleaned rows saved: 48,948 menu items | 350 restaurants | cities: {'Bangalore': 34255, 'Ahmedabad': 14693}
+  Biryani menu items: 1,747 (median price INR 335.00)
+  NOTE: `restaurant_no` is local to this CSV; NOT joined to rest.json due to verified ID collision.
+  Saved to: swiggy_india_menus_clean.csv
+
+============================================================================
+3. ZOMATO BENGALURU LISTINGS (zomato_bangalore.csv)
+============================================================================
+  Raw rows loaded: 7,105 x 12 cols | Exact duplicates: 0
+  Rows with rating outside (0,5]: 68 (set to NaN) | cost <= 0: 57 (set to NaN)
+  Duplicate restaurant listings removed (name + area + local_address + cuisines): 0
+  Cleaned rows saved: 7,105 | Biryani-tagged: 954 (13.4%)
+  Saved to: zomato_bengaluru_clean.csv
+
+============================================================================
+4. UK INDIAN TAKEAWAY REAL POS ORDERS (restaurant-1-orders.csv | GBP £)
+============================================================================
+  Raw rows loaded: 74,818 x 6 cols
+  Unique Order Numbers: 13,397
+  Exact duplicate rows: 97
+  Rows where `Total products` == row count in order: 73,737 / 74,818
+  Forensic duplicate check: of 78 orders containing identical rows, 73 have actual_rows == reported Total products -> REAL separate POS line items (KEPT, NOT dropped!)
+  Unparseable timestamps: 0
+  Rows with quantity <= 0: 0 | unit_price_gbp <= 0: 0
+  Date range: 2015-09-01 to 2019-08-03
+  Cleaned rows saved: 74,818 | Orders: 13,397 | Total Revenue: GBP 446,517.45
+  Biryani orders: 2,146 | Biryani Revenue: GBP 28,463.10 (6.4% of revenue)
+  LIMITATIONS: UK London restaurant (GBP), NOT India (INR). No COGS, no gross profit, no discounts, no customer_id, no inventory.
+  Saved to: uk_indian_takeaway_orders_clean.csv
+
+============================================================================
+END OF DATA QUALITY & CLEANING AUDIT
+============================================================================

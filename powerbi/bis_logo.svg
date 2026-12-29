@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 48" width="180" height="48">
+  <rect x="2" y="4" width="40" height="40" rx="10" fill="#D97745" fill-opacity="0.16" stroke="#D97745" stroke-width="1.5"/>
+  <path d="M12 31 C12 21, 32 21, 32 31 Z" fill="#D97745"/>
+  <rect x="10" y="31" width="24" height="3.2" rx="1.6" fill="#D6AE69"/>
+  <path d="M18 18 C18 15, 20 14, 19 11" stroke="#D6AE69" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <path d="M24 18 C24 15, 26 14, 25 11" stroke="#D6AE69" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <text x="52" y="23" font-family="Georgia, serif" font-size="15" font-weight="700" fill="#F4EFE6" letter-spacing="1.2">BIRYANI</text>
+  <text x="52" y="36" font-family="Segoe UI, sans-serif" font-size="8.2" font-weight="600" fill="#D6AE69" letter-spacing="1.8">INTELLIGENCE STUDIO</text>
+</svg>
