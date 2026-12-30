@@ -129,24 +129,24 @@ Docs: [DESIGN_SYSTEM.md](powerbi/DESIGN_SYSTEM.md) · [DATA_MODEL.md](powerbi/DA
 ---
 
 ## 🖼 Power BI Dashboard Screenshots
-> *Placeholders below reserve exact slots for live Power BI Desktop captures (`reports/dashboard_screenshots/`). No screenshots have been fabricated, and Python EDA charts above are kept strictly separate.*
+Live captures directly from **Power BI Desktop (`BIRYANI INTELLIGENCE STUDIO`)** connected to MySQL `biryani_business_analytics` (`291,492` verified rows — **INR ₹** and **GBP £** strictly separated).
 
 | Page 1 — India Market Overview (**INR ₹**) | Page 2 — City Intelligence (**INR ₹**) |
 |---|---|
-| **🖼️ Placeholder:** `01_india_restaurant_market_overview.png`<br>*Swiggy India hero KPIs (`160,621` listings, `24,830` Biryani, `15.5%` share), Top Cities bar, Rating Tier chart & segment table.* | **🖼️ Placeholder:** `02_city_and_market_analysis.png`<br>*City rankings, Biryani concentration across `554` cities, Cost-for-Two benchmarks & sub-area intelligence matrix.* |
-| <!-- ![Page 1](reports/dashboard_screenshots/01_india_restaurant_market_overview.png) --> *Pending live capture after `.pbix` save* | <!-- ![Page 2](reports/dashboard_screenshots/02_city_and_market_analysis.png) --> *Pending live capture after `.pbix` save* |
+| ![India Market Overview](reports/dashboard_screenshots/01_india_market_overview.png) | ![City Intelligence](reports/dashboard_screenshots/02_city_market_analysis.png) |
+| *Swiggy India hero KPIs (`161K` listings, `25K` Biryani, `15.5%` share, `3.90` avg rating), Top Cities bar, Donut & segment table.* | *`554` Indian cities, `15.5%` Biryani concentration, `₹285` avg / `₹250` median cost for two & sub-area intelligence matrix.* |
 
 | Page 3 — Menu Price Intelligence (**INR ₹**) | Page 4 — Competitive Intelligence (**INR ₹**) |
 |---|---|
-| **🖼️ Placeholder:** `03_biryani_menu_and_pricing.png`<br>*Median (`₹335`) vs Mean (`₹476.48`) pricing, Veg vs Non-Veg mix, Bangalore vs Ahmedabad & Price Band tiers.* | **🖼️ Placeholder:** `04_bengaluru_competitive_intelligence.png`<br>*Zomato Bengaluru ratings, online ordering (`52.5%`), table booking (`10.5%`), top areas & positioning table.* |
-| <!-- ![Page 3](reports/dashboard_screenshots/03_biryani_menu_and_pricing.png) --> *Pending live capture after `.pbix` save* | <!-- ![Page 4](reports/dashboard_screenshots/04_bengaluru_competitive_intelligence.png) --> *Pending live capture after `.pbix` save* |
+| ![Menu Price Intelligence](reports/dashboard_screenshots/03_biryani_menu_pricing.png) | ![Bengaluru Competitive Intelligence](reports/dashboard_screenshots/04_bengaluru_competitive_intelligence.png) |
+| *Median (`₹335.00`) vs Mean (`₹476.48`) Biryani pricing, Veg (`₹380.36`) vs Non-Veg (`₹516.66`), Bangalore vs Ahmedabad & Price Bands.* | *Zomato Bengaluru (`7,105` listings, `954` Biryani), online ordering (`52.5%`), table booking (`10.5%`), top areas & positioning table.* |
 
 | Page 5 — UK Sales Command Center (**GBP £**) | Page 6 — Biryani Product Intelligence (**GBP £**) |
 |---|---|
-| **🖼️ Placeholder:** `05_uk_restaurant_sales_overview.png`<br>*Revenue (`£446,517.45`), Orders (`13,397`), AOV (`£33.33`), Monthly trend, Weekday vs Weekend & Hourly × Day-of-Week Heatmap.* | **🖼️ Placeholder:** `06_biryani_product_sales_analysis.png`<br>*Biryani revenue (`£28,463.10`, `6.37%` share), Top 10 Biryani varieties, Chicken/Lamb/Seafood/Veg donut & product table.* |
-| <!-- ![Page 5](reports/dashboard_screenshots/05_uk_restaurant_sales_overview.png) --> *Pending live capture after `.pbix` save* | <!-- ![Page 6](reports/dashboard_screenshots/06_biryani_product_sales_analysis.png) --> *Pending live capture after `.pbix` save* |
+| ![UK Sales Command Center](reports/dashboard_screenshots/05_uk_restaurant_sales.png) | ![UK Biryani Product Intelligence](reports/dashboard_screenshots/06_uk_biryani_product_analysis.png) |
+| *London, UK POS (`£446.52K`, `13K` orders, `£33.33` AOV, `18:00` peak), Monthly trend, Weekday vs Weekend & Hourly × Day-of-Week Matrix.* | *Biryani revenue (`£28.46K`, `6.37%` share, `2,146` orders, `£10.42` avg unit price), Top varieties & Chicken/Lamb/Seafood/Veg donut.* |
 
-Capture checklist: **[reports/dashboard_screenshots/README.md](reports/dashboard_screenshots/README.md)**
+Screenshot inventory: **[reports/dashboard_screenshots/README.md](reports/dashboard_screenshots/README.md)**
 
 ---
 
