@@ -64,5 +64,5 @@ All **47** measures live inside their respective source tables (organized in Dis
 | `UK Weekend Avg Daily Revenue (GBP)` | `CALCULATE([UK Daily Revenue (GBP)], UKTakeawayOrders[is_weekend] = TRUE())` | `£#,0.00` |
 | `UK Weekday Avg Daily Revenue (GBP)` | `CALCULATE([UK Daily Revenue (GBP)], UKTakeawayOrders[is_weekend] = FALSE())` | `£#,0.00` |
 | `UK Weekend Lift %` | `DIVIDE([UK Weekend Avg Daily Revenue (GBP)] - [UK Weekday Avg Daily Revenue (GBP)], [UK Weekday Avg Daily Revenue (GBP)], 0)` | `+0.0%;-0.0%;0.0%` |
-| `UK Peak Ordering Hour` | `VAR HourTbl = SUMMARIZE(UKTakeawayOrders, UKTakeawayOrders[order_hour], "@Orders", [UK Total Orders]) RETURN MAXX(TOPN(1, HourTbl, [@Orders], DESC), UKTakeawayOrders[order_hour])` | `00\:00` |
+| `UK Peak Ordering Hour` | `VAR HourTbl = SUMMARIZE(UKTakeawayOrders, UKTakeawayOrders[order_hour], "@Orders", [UK Total Orders]) RETURN FORMAT(MAXX(TopHour, UKTakeawayOrders[order_hour]), "00") & ":00"` | Text (`18:00`) |
 | `UK Revenue MoM Growth %` | `VAR PrevRev = CALCULATE([UK Total Revenue (GBP)], DATEADD(DimDate_UK[Date], -1, MONTH)) RETURN DIVIDE([UK Total Revenue (GBP)] - PrevRev, PrevRev, BLANK())` | `+0.0%;-0.0%;0.0%` |

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "p5_uk_sales_command_brand1",
   "position": {
-    "x": 26,
-    "y": 16,
+    "x": 24,
+    "y": 14,
     "z": 25,
-    "height": 24,
-    "width": 155,
+    "height": 34,
+    "width": 160,
     "tabOrder": 25
   },
   "visual": {
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "Georgia",
                       "fontWeight": "bold",
-                      "fontSize": "16px",
+                      "fontSize": "15px",
                       "color": "#F4EFE6"
                     }
                   }

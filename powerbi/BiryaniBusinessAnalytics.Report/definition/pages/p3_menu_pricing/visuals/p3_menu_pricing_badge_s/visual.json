@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "p3_menu_pricing_badge_s",
   "position": {
-    "x": 24,
-    "y": 648,
+    "x": 20,
+    "y": 626,
     "z": 35,
-    "height": 44,
-    "width": 144,
+    "height": 74,
+    "width": 152,
     "tabOrder": 35
   },
   "visual": {
@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "100% genuine public data.\nINR & GBP strictly isolated.\nNo fabricated profit/stock.",
+                    "value": "100% genuine public data. INR & GBP strictly isolated. No fabricated profit/stock.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontWeight": "normal",

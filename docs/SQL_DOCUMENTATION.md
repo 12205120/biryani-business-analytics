@@ -26,7 +26,7 @@ Full live outputs are saved in [reports/mysql_analysis_results.txt](../reports/m
 |---|---|---|---|---|
 | **Q1** | `swiggy_india_restaurants` (INR) | Which top Indian cities have the highest Biryani listing share? | CTE + `HAVING` + `ROUND` | Hyderabad **22.3%**, Bangalore **21.9%**, Chennai **20.1%** |
 | **Q2** | `swiggy_india_restaurants` (INR) | How do Biryani-tagged listings compare to other restaurants? | Conditional `CASE` + `GROUP BY` | Biryani **3.77★ / ₹309** vs Other **3.93★ / ₹281** |
-| **Q3** | `swiggy_india_menus` / `restaurants` (INR) | How are Biryani listings distributed by rating band? | CTE + `SUM(COUNT(*)) OVER ()` | **52.0%** Unrated; only **1.2%** rate 4.5–5.0 |
+| **Q3** | `swiggy_india_restaurants` (INR) | How are Biryani listings distributed by rating band? | CTE + `SUM(COUNT(*)) OVER ()` | **52.0%** Unrated; only **1.2%** rate 4.5–5.0 |
 | **Q4** | `swiggy_india_menus` (INR) | How do Veg vs Non-Veg Biryani prices compare by city? | `MIN` / `AVG` / `MAX` | Non-Veg avg **₹504.94** (BLR), **₹573.39** (AMD) |
 | **Q5** | `swiggy_india_menus` (INR) | What is the price-band mix per city? | CTE + `PARTITION BY city` | BLR peaks Mid-Range (**34.1%**); AMD peaks Premium (**39.4%**) |
 | **Q6** | `zomato_bengaluru` (INR) | Does online ordering / table booking correlate with ratings? | Multi-column `GROUP BY` | Both Yes = **3.91★** (545 ratings); Both No = **3.29★** (65) |

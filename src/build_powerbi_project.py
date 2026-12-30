@@ -765,8 +765,7 @@ table UKTakeawayOrders
 \tmeasure 'UK Peak Ordering Hour' =
 \t\t\tVAR HourTbl = SUMMARIZE(UKTakeawayOrders, UKTakeawayOrders[order_hour], "@Orders", [UK Total Orders])
 \t\t\tVAR TopHour = TOPN(1, HourTbl, [@Orders], DESC)
-\t\t\tRETURN MAXX(TopHour, UKTakeawayOrders[order_hour])
-\t\tformatString: 00\\:00
+\t\t\tRETURN FORMAT(MAXX(TopHour, UKTakeawayOrders[order_hour]), "00") & ":00"
 \t\tdisplayFolder: UK Time KPIs
 \t\tlineageTag: {det_guid('m_uk_peak_hr')}
 

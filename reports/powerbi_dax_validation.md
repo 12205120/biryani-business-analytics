@@ -1,6 +1,6 @@
 # Power BI Live DAX Validation Report
 
-**Live Instance:** `PBIDesktop-BiryaniBusinessAnalytics-56152` (`localhost:56152`)  
+**Live Instance:** `PBIDesktop-BiryaniBusinessAnalytics-61253` (`localhost:61253`, upgraded **47-measure** model)  
 **Connection Source:** MySQL `biryani_business_analytics` (via `MySQL.Database("localhost:3306", ...)` & `MySQL Connector/NET 26.10.0`)  
 **Validation Tool:** Microsoft `powerbi-modeling-mcp` (`dax_query_operations -> Execute`)
 
@@ -26,8 +26,8 @@
 | `Biryani Listing %` | `15.46%` | `15.46%` | **EXACT MATCH** |
 | `Avg Rating` (all rated) | `3.90` | `3.90` | **EXACT MATCH** |
 | `Median Rating` | `4.0` | `4.0` | **EXACT MATCH** |
-| `Avg Rating` (Biryani-tagged) | `3.77` | `3.77` | **EXACT MATCH** |
-| `Avg Rating` (Other) | `3.93` | `3.93` | **EXACT MATCH** |
+| `Biryani Avg Rating` | `3.77` | `3.77` | **EXACT MATCH** |
+| `Non-Biryani Avg Rating` | `3.93` | `3.93` | **EXACT MATCH** |
 | `Avg Cost for Two (INR)` | `₹285` | `₹285` | **EXACT MATCH** |
 | `Median Cost for Two (INR)` | `₹250` | `₹250` | **EXACT MATCH** |
 | `Rated Listings Count` | `64,884` | `64,884` | **EXACT MATCH** |
@@ -69,13 +69,18 @@
 | `UK Biryani Revenue (GBP)` | `£28,463.10` | `£28,463.10` | **EXACT MATCH** |
 | `UK Biryani Revenue Share %` | `6.37%` | `6.37%` | **EXACT MATCH** |
 | `UK Biryani Orders` | `2,146` | `2,146` | **EXACT MATCH** |
+| `UK Biryani Units Sold` | `2,738` | `2,738` | **EXACT MATCH** |
+| `UK Biryani Avg Unit Price (GBP)` | `£10.42` | — | Live Verified |
 | `UK Active Days` | `1,207` | `1,207` | **EXACT MATCH** |
 | `UK Weekday Avg Daily Revenue (GBP)` | `£309.38` | `£309.38` | **EXACT MATCH** |
 | `UK Weekend Avg Daily Revenue (GBP)` | `£521.25` | `£521.25` | **EXACT MATCH** |
 | `UK Weekend Lift %` | `+68.5%` | `+68.5%` | **EXACT MATCH** |
-| `UK Peak Ordering Hour` | `18:00` | `18:00` | **EXACT MATCH** |
+| `UK Peak Ordering Hour` | `18:00` *(text formatted)* | `18:00` | **EXACT MATCH** |
 
-## 3. Overall Validation Result
-- **Model loaded from MySQL 8.0:** **PASS (291,492 / 291,492 rows)**
-- **All DAX KPIs reconciled against MySQL & Python:** **100% EXACT MATCH**
-- **Remaining manual step in Power BI Desktop GUI:** Save As `powerbi/BiryaniBusinessAnalytics.pbix` and capture report-page screenshots if desired.
+## 3. Delivery & Visual QA Status
+- **Model loaded from MySQL 8.0:** **PASS (`291,492 / 291,492` rows)**
+- **Live DAX reconciliation vs MySQL & Python:** **100% `EXACT MATCH`**
+- **Schema check (`report.json` vs MS `report/3.1.0/schema.json`):** **`0` errors**
+- **Peak hour display fix:** Updated `UK Peak Ordering Hour` from numeric `00\:00` (displayed `00:18`) to `FORMAT(..., "00") & ":00"` → displays **`18:00`**.
+- **PBIX saved locally:** `powerbi/BiryaniBusinessAnalytics.pbix` (`12.16 MB`, valid ZIP, `222` entries; intentionally gitignored to avoid redistributing embedded third-party data).
+- **Dashboard screenshots:** All **6 live `1145×652` PNGs** captured, visually inspected, and published in `reports/dashboard_screenshots/`.

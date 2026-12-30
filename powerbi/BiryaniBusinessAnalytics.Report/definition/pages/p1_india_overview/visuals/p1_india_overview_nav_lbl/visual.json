@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "p1_india_overview_nav_lbl",
   "position": {
-    "x": 18,
-    "y": 80,
+    "x": 16,
+    "y": 76,
     "z": 25,
-    "height": 18,
-    "width": 155,
+    "height": 26,
+    "width": 164,
     "tabOrder": 25
   },
   "visual": {

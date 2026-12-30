@@ -1,0 +1,16 @@
+# Technical Decisions Log (ADRs)
+
+Key engineering and analytics architecture decisions made throughout **Biryani Intelligence Studio**:
+
+| # | Decision | Context & Alternatives | Rationale & Outcome |
+|---|---|---|---|
+| **1** | **Pivot from synthetic data to 100% genuine public datasets** | Initial draft generated synthetic CSVs (Faker/random). | Real data exposes authentic anomalies (ID collisions, UTF-8 issues, missing ratings, malformed rows) and dramatically strengthens portfolio credibility. All synthetic scripts/CSVs were removed. |
+| **2** | **Refuse to join `Swiggy.csv` with `rest.json`** | Both reference Swiggy URLs ending in digits (`-258`). | Forensic check proved `Swiggy.csv`'s suffix is a local sequence ID (`1..350`) colliding with real Swiggy IDs (*Pizza Hut, Ahmedabad* vs *Chinita Real Mexican Food, Bangalore*). Kept strictly separate. |
+| **3** | **Keep `97` identical UK POS lines instead of calling `drop_duplicates()`** | Blind deduplication is a common beginner reflex. | Cross-checking `Total products` proved **73 of 78 affected orders** match the reported line count → valid separate POS entries (likely customizations). Preserved real paid revenue. |
+| **4** | **Isolate India (`INR ₹`) and UK (`GBP £`) everywhere** | Combining markets into one fact table would look "bigger." | Different countries, currencies, business models, and time coverage (`snapshot` vs `2015–2019`). Separate tables, separate charts, separate Power BI pages, and `1` genuine relationship only (`DimDate_UK` → `UKTakeawayOrders`). |
+| **5** | **Use `utf8mb4_0900_ai_ci` & exact `DECIMAL` types in MySQL 8.0** | `latin1` fails on non-ASCII dish/restaurant names; `FLOAT` causes rounding drift. | Profiling detected 153 non-ASCII strings (up to 287 UTF-8 bytes in Zomato names) and monetary precision to 2 decimals. `utf8mb4` + `DECIMAL(10,2)/(12,2)` ensured lossless loading and `9/9 EXACT MATCH` vs SQLite. |
+| **6** | **Dual-engine reconciliation (SQLite + MySQL + Python + DAX)** | Running queries once risks silent bugs across ETL/modeling layers. | Cross-checking `CSV → SQLite → MySQL → Pandas → live Power BI DAX` caught and proved zero drift (`100% EXACT MATCH`). |
+| **7** | **Build Power BI as `.pbip` (`TMDL` + `PBIR`) with custom theme JSON** | Binary `.pbix` cannot be diffed, reviewed, or version-controlled in Git. | `.pbip` enables source control, Microsoft `powerbi-modeling-mcp` TMDL validation, and reproducible dark SaaS theming (`BiryaniIntelligenceStudio.json`). Fixed `report/3.1.0` `ThemeVersion` object format (`0` schema errors). |
+| **8** | **Fix `UK Peak Ordering Hour` using string `FORMAT(..., "00") & ":00"`** | Numeric `formatString: 00\:00` rendered integer `18` as `00:18` in Power BI. | Formatting explicitly as text returned crisp **`18:00`** across all visuals. |
+| **9** | **Exclude `.env`, raw/cleaned datasets, `.db`, `.pbix`, and `cache.abf` from Git** | Easier to commit everything at once, but risky for secrets & licensing. | Prevents credential leaks and unauthorized redistribution of third-party datasets; repo stays lean and reproducible via `DATA_SOURCES.md` + scripts. |
+| **10** | **Retain `src/config.py` unimported (noted as legacy)** | Earlier workspace scaffolding file (zero synthetic rows). | Preserved safely without breaking any script; clearly documented in `docs/PYTHON_DOCUMENTATION.md`. |

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "p6_uk_biryani_products_badge_t",
   "position": {
-    "x": 24,
-    "y": 628,
+    "x": 20,
+    "y": 600,
     "z": 35,
-    "height": 18,
-    "width": 144,
+    "height": 30,
+    "width": 152,
     "tabOrder": 35
   },
   "visual": {

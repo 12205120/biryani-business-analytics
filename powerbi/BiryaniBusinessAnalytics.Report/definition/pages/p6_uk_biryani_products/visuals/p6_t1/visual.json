@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "p6_t1",
   "position": {
     "x": 208,
@@ -238,5 +238,79 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "fb80a9d727e4651d1252",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UKTakeawayOrders"
+              }
+            },
+            "Property": "item_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "dafeb90742b40c026049",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UKTakeawayOrders"
+              }
+            },
+            "Property": "Biryani Protein"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "b887afe0500b9923dc33",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UKTakeawayOrders"
+              }
+            },
+            "Property": "UK Total Orders"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "72c2e32eb9942e751c22",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UKTakeawayOrders"
+              }
+            },
+            "Property": "UK Units Sold"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9704a86ea5e8d7c81080",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "UKTakeawayOrders"
+              }
+            },
+            "Property": "UK Total Revenue (GBP)"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

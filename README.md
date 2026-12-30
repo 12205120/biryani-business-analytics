@@ -99,7 +99,7 @@ Full cleaning log: **[reports/data_quality_audit.txt](reports/data_quality_audit
 | SQLite ↔ MySQL 8.0 (`Q1–Q9`) | **9 / 9 `EXACT MATCH`** | [reports/mysql_validation_report.md](reports/mysql_validation_report.md) |
 | Python Pandas ↔ SQL (`14` metrics) | **14 / 14 `EXACT MATCH`** | [reports/eda_metrics_summary.json](reports/eda_metrics_summary.json) |
 | Power BI `report.json` vs MS `report/3.1.0` schema | **`0` validation errors** | Fixed `reportVersionAtImport` object format |
-| Power BI Live DAX (prior 43-measure snapshot) | **100% `EXACT MATCH`** | [reports/powerbi_dax_validation.md](reports/powerbi_dax_validation.md) |
+| Power BI Live DAX (`47`-measure model) | **100% `EXACT MATCH`** | [reports/powerbi_dax_validation.md](reports/powerbi_dax_validation.md) |
 
 ---
 
@@ -198,5 +198,12 @@ Start-Process powerbi/BiryaniBusinessAnalytics.pbip
 
 ---
 
-## 📄 Final Summary & Resume Bullets
-See **[docs/FINAL_PROJECT_SUMMARY.md](docs/FINAL_PROJECT_SUMMARY.md)** for complete row counts, validation matrix, and **two ready-to-use resume bullet versions** (Concise & Technical).
+## 📚 Portfolio, Technical & Interview Guides
+| Guide | Purpose |
+|---|---|
+| [docs/PROJECT_WALKTHROUGH.md](docs/PROJECT_WALKTHROUGH.md) | Full end-to-end story: selection, rejected sources, cleaning & architecture |
+| [docs/KEY_BUSINESS_INSIGHTS.md](docs/KEY_BUSINESS_INSIGHTS.md) | 5 verified business insights separating facts, interpretations & next steps |
+| [docs/TECHNICAL_DECISIONS.md](docs/TECHNICAL_DECISIONS.md) | 10 ADR-style engineering decisions across SQL, Python, Git & Power BI |
+| [docs/INTERVIEW_PREPARATION.md](docs/INTERVIEW_PREPARATION.md) | 10 likely technical interview questions with project-grounded answers |
+| [docs/RESUME_PROJECT_DESCRIPTION.md](docs/RESUME_PROJECT_DESCRIPTION.md) | Concise 3-bullet resume entry, interview pitch, skills & verified metrics |
+| [docs/FINAL_PROJECT_SUMMARY.md](docs/FINAL_PROJECT_SUMMARY.md) | Executive scorecard & cross-stack validation summary |

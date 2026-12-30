@@ -43,7 +43,7 @@
 
 ### Version A — Concise / Impact-Focused (3 bullets — best for 1-page resumes)
 - **Biryani Business Analytics Platform** | *Python, MySQL 8.0, SQLite, Power BI, DAX*
-  - Engineered an end-to-end analytics pipeline over **291,492 verified public records** across 4 independent Indian food-delivery (INR) and UK takeaway POS (GBP) sources — resolving a cross-source ID collision, preserving 73 valid POS duplicate-item orders, and removing 21,865 duplicate/malformed entries.
+  - Engineered an end-to-end analytics pipeline over **291,492 verified public records** across 4 independent Indian food-delivery (INR) and UK takeaway POS (GBP) sources — resolving a cross-source ID collision, preserving 73 valid POS duplicate-item orders, and excluding **21,881** duplicate/malformed entries (`20,783` + `1,082` + `16`).
   - Built a `utf8mb4` **MySQL 8.0** database (exact `DECIMAL` schemas, `CHECK` constraints, composite indexes, CTEs, `LAG`/`DENSE_RANK` window queries) and reconciled **100%** of KPIs across **SQLite, MySQL, Python (Pandas/SciPy), and 43 live Power BI DAX measures**.
   - Designed a 6-page **Power BI** (`.pbip`/TMDL/PBIR) dashboard and automated HTML/Markdown EDA reports with 11 Matplotlib/Seaborn visuals — uncovering a **+68.5% weekend revenue lift** (UK POS, *p* < 0.0001), **52% unrated Biryani listings**, and city-level Biryani saturation gaps across **554 Indian cities** (Hyderabad **22.3%** vs Ahmedabad **6.9%**).
 

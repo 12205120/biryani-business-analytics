@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "p6_uk_biryani_products_ins_tx",
   "position": {
-    "x": 222,
-    "y": 679,
+    "x": 218,
+    "y": 670,
     "z": 40,
-    "height": 22,
-    "width": 1030,
+    "height": 36,
+    "width": 1040,
     "tabOrder": 40
   },
   "visual": {
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontWeight": "normal",
-                      "fontSize": "9px",
+                      "fontSize": "8.5px",
                       "color": "#F4EFE6"
                     }
                   }

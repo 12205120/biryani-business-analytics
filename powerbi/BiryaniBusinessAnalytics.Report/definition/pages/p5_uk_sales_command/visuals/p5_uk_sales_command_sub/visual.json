@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
   "name": "p5_uk_sales_command_sub",
   "position": {
-    "x": 208,
-    "y": 50,
+    "x": 206,
+    "y": 46,
     "z": 40,
-    "height": 22,
-    "width": 668,
+    "height": 30,
+    "width": 670,
     "tabOrder": 40
   },
   "visual": {
@@ -23,7 +23,7 @@
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontWeight": "normal",
-                      "fontSize": "10px",
+                      "fontSize": "9.5px",
                       "color": "#A6ABB5"
                     }
                   }

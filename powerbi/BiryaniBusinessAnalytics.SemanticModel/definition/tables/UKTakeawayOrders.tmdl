@@ -90,8 +90,7 @@ table UKTakeawayOrders
 	measure 'UK Peak Ordering Hour' =
 			VAR HourTbl = SUMMARIZE(UKTakeawayOrders, UKTakeawayOrders[order_hour], "@Orders", [UK Total Orders])
 			VAR TopHour = TOPN(1, HourTbl, [@Orders], DESC)
-			RETURN MAXX(TopHour, UKTakeawayOrders[order_hour])
-		formatString: 00\:00
+			RETURN FORMAT(MAXX(TopHour, UKTakeawayOrders[order_hour]), "00") & ":00"
 		displayFolder: UK Time KPIs
 		lineageTag: 93a51c9f-3409-57ac-9ff5-3576990fa1c0
 
